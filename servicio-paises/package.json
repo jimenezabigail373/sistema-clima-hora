@@ -1,0 +1,13 @@
+{
+  "name": "servicio-paises",
+  "version": "1.0.0",
+  "description": "Microservicio que provee el catálogo de países con su zona horaria y coordenadas",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

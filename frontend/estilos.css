@@ -1,0 +1,524 @@
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+/* ============================================================
+   TOKENS DE DISEÑO — Estilo claro tipo "app de clima"
+   Fondo celeste degradado tipo cielo, tarjetas blancas flotantes,
+   acentos vivos: azul para el país seleccionado, naranja/coral
+   cálido para Nicaragua.
+   ============================================================ */
+:root {
+  --cielo-1: #eaf6ff;
+  --cielo-2: #d7ecfb;
+  --cielo-3: #c9e8ff;
+  --superficie: #ffffff;
+  --superficie-suave: #f4f9fd;
+  --borde: #e3edf5;
+  --texto-principal: #1b2533;
+  --texto-secundario: #6b7a8f;
+  --acento-pais: #2f9bf0;
+  --acento-pais-suave: #e7f3fd;
+  --acento-nicaragua: #ff8a3d;
+  --acento-nicaragua-suave: #fff1e6;
+  --exito: #2bb673;
+  --sombra: 0 10px 30px -12px rgba(31, 80, 130, 0.18);
+  --sombra-suave: 0 4px 14px -6px rgba(31, 80, 130, 0.12);
+
+  --fuente-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --fuente-mono: "JetBrains Mono", "Courier New", monospace;
+  --fuente-cuerpo: "Inter", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto-principal);
+  font-family: var(--fuente-cuerpo);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+
+  background: linear-gradient(165deg, var(--cielo-1) 0%, var(--cielo-2) 45%, var(--cielo-3) 100%);
+  background-size: 100% 200%;
+  animation: cieloMovil 18s ease-in-out infinite alternate;
+}
+
+@keyframes cieloMovil {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+/* Nubes decorativas de fondo, flotando despacio */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  left: -100px;
+  background: rgba(255, 255, 255, 0.55);
+  animation: flotar1 14s ease-in-out infinite;
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  top: 40%;
+  right: -120px;
+  background: rgba(255, 220, 190, 0.4);
+  animation: flotar2 16s ease-in-out infinite;
+}
+
+@keyframes flotar1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40px, 30px); }
+}
+
+@keyframes flotar2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, -25px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  body::before, body::after { animation: none; }
+}
+
+/* ---------------- ENCABEZADO ---------------- */
+.encabezado {
+  padding: 3rem 1.5rem 1.8rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: caerDesdeArriba 0.6s ease both;
+}
+
+@keyframes caerDesdeArriba {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.encabezado__marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.encabezado__indicador {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--exito);
+  box-shadow: 0 0 0 4px rgba(43, 182, 115, 0.18);
+  animation: pulso 2.4s infinite ease-in-out;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.encabezado h1 {
+  font-family: var(--fuente-display);
+  font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  background: linear-gradient(120deg, var(--acento-pais) 0%, #4ec3e0 50%, var(--acento-nicaragua) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.encabezado__subtitulo {
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  margin: 0.5rem 0 0;
+  letter-spacing: 0.01em;
+}
+
+/* ---------------- CONTENEDOR ---------------- */
+.contenedor {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- SELECTOR ---------------- */
+.panel-seleccion {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 1.6rem;
+  margin-bottom: 1.7rem;
+  box-shadow: var(--sombra-suave);
+  animation: aparecer 0.55s ease 0.1s both;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-seleccion__etiqueta {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-secundario);
+  margin-bottom: 0.7rem;
+}
+
+.panel-seleccion__select {
+  width: 100%;
+  padding: 0.95rem 2.8rem 0.95rem 1.1rem;
+  background: var(--superficie-suave);
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  color: var(--texto-principal);
+  font-family: var(--fuente-cuerpo);
+  font-weight: 600;
+  font-size: 1.02rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1.5L7 7.5L13 1.5' stroke='%232f9bf0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+}
+
+.panel-seleccion__select:focus-visible {
+  outline: none;
+  border-color: var(--acento-pais);
+  box-shadow: 0 0 0 4px var(--acento-pais-suave);
+}
+
+.panel-seleccion__select:hover {
+  border-color: var(--acento-pais);
+  transform: translateY(-1px);
+}
+
+.panel-seleccion__estado {
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  min-height: 1.2em;
+  transition: opacity 0.2s ease;
+}
+
+.panel-seleccion__estado--error {
+  color: #e0573f;
+  font-weight: 600;
+}
+
+/* ---------------- COMPARADOR ---------------- */
+.comparador {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 700px) {
+  .comparador {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 1.7rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px -14px rgba(31, 80, 130, 0.25);
+}
+
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+}
+
+.tarjeta--pais::before { background: linear-gradient(90deg, var(--acento-pais), #6fc6f5); }
+.tarjeta--nicaragua::before { background: linear-gradient(90deg, var(--acento-nicaragua), #ffb37a); }
+
+/* Animación de entrada y de "refresh" al cambiar país */
+@keyframes asentar {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tarjeta--actualizada {
+  animation: asentar 0.45s cubic-bezier(.22,1,.36,1);
+}
+
+.tarjeta__header {
+  margin-bottom: 1.3rem;
+}
+
+.tarjeta__eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.45rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.tarjeta--pais .tarjeta__eyebrow { color: var(--acento-pais); background: var(--acento-pais-suave); }
+.tarjeta--nicaragua .tarjeta__eyebrow { color: var(--acento-nicaragua); background: var(--acento-nicaragua-suave); }
+
+.tarjeta__titulo {
+  font-family: var(--fuente-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tarjeta__bandera {
+  font-size: 1.6rem;
+  line-height: 1;
+  display: inline-block;
+  animation: ondear 2.6s ease-in-out infinite;
+}
+
+@keyframes ondear {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.tarjeta__hora {
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tarjeta__hora-icono {
+  font-size: 1.35rem;
+  line-height: 1;
+  animation: pulsarSuave 3s ease-in-out infinite;
+}
+
+@keyframes pulsarSuave {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.tarjeta__hora-valor {
+  font-family: var(--fuente-mono);
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--texto-principal);
+}
+
+.tarjeta__hora-fecha {
+  display: block;
+  width: 100%;
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+  text-transform: capitalize;
+  margin-top: -0.3rem;
+}
+
+.tarjeta__clima {
+  border-top: 1px dashed var(--borde);
+  padding-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.tarjeta__clima-icono {
+  font-size: 1.9rem;
+  line-height: 1;
+  display: inline-block;
+  animation: flotarIcono 3.4s ease-in-out infinite;
+}
+
+@keyframes flotarIcono {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.tarjeta__temp {
+  font-family: var(--fuente-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.tarjeta--pais .tarjeta__temp { color: var(--acento-pais); }
+.tarjeta--nicaragua .tarjeta__temp { color: var(--acento-nicaragua); }
+
+.tarjeta__clima-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  font-weight: 500;
+}
+
+/* ---------------- DIFERENCIA HORARIA ---------------- */
+.comparador__diferencia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+}
+
+.comparador__diferencia-icono {
+  font-size: 1.6rem;
+  color: var(--acento-pais);
+  display: inline-block;
+  animation: girarLento 6s linear infinite;
+}
+
+@keyframes girarLento {
+  to { transform: rotate(360deg); }
+}
+
+.comparador__diferencia-texto {
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--texto-principal);
+  background: var(--superficie);
+  border: 1.5px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  white-space: nowrap;
+  box-shadow: var(--sombra-suave);
+}
+
+@media (max-width: 700px) {
+  .comparador__diferencia {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .comparador__diferencia-icono {
+    transform: rotate(90deg);
+  }
+}
+
+/* ---------------- DIAGRAMA DE ARQUITECTURA ---------------- */
+.arquitectura {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 1.7rem;
+  box-shadow: var(--sombra-suave);
+  animation: aparecer 0.55s ease 0.2s both;
+}
+
+.arquitectura__titulo {
+  font-family: var(--fuente-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 1.3rem;
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.arquitectura__diagrama {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.arquitectura__nodo {
+  background: var(--superficie-suave);
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.arquitectura__nodo:hover {
+  transform: translateY(-2px);
+}
+
+.arquitectura__nodo span {
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  color: var(--texto-secundario);
+  font-weight: 500;
+}
+
+.arquitectura__nodo--frontend { border-color: var(--acento-pais); }
+.arquitectura__nodo--gateway { border-color: var(--acento-nicaragua); }
+
+.arquitectura__nodo--micro:hover {
+  border-color: var(--acento-pais);
+}
+
+.arquitectura__nodo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.arquitectura__flecha {
+  color: var(--texto-secundario);
+  font-size: 1.3rem;
+  animation: deslizar 2s ease-in-out infinite;
+}
+
+@keyframes deslizar {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+
+/* ---------------- PIE ---------------- */
+.pie {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}

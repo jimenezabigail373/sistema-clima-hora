@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hora y Clima Mundial · Comparador con Nicaragua</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="encabezado__marca">
+      <span class="encabezado__indicador"></span>
+      <h1>Hora &amp; Clima Mundial</h1>
+    </div>
+    <p class="encabezado__subtitulo">Arquitectura de microservicios · Comparado siempre contra Nicaragua</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Selector de país -->
+    <section class="panel-seleccion">
+      <label for="selectorPais" class="panel-seleccion__etiqueta">Selecciona un país</label>
+      <select id="selectorPais" class="panel-seleccion__select">
+        <option value="">Cargando países...</option>
+      </select>
+      <p id="mensajeEstado" class="panel-seleccion__estado"></p>
+    </section>
+
+    <!-- Tarjetas comparativas -->
+    <section class="comparador" id="comparador" hidden>
+
+      <article class="tarjeta tarjeta--pais" id="tarjetaPais">
+        <header class="tarjeta__header">
+          <span class="tarjeta__eyebrow">País seleccionado</span>
+          <h2 class="tarjeta__titulo">
+            <span class="tarjeta__bandera" id="banderaPais">🌎</span>
+            <span id="nombrePais">—</span>
+          </h2>
+        </header>
+
+        <div class="tarjeta__hora">
+          <span class="tarjeta__hora-icono" id="iconoDiaNochePais">☀️</span>
+          <span class="tarjeta__hora-valor" id="horaPais">--:--:--</span>
+          <span class="tarjeta__hora-fecha" id="fechaPais">—</span>
+        </div>
+
+        <div class="tarjeta__clima">
+          <span class="tarjeta__clima-icono" id="iconoClimaPais">🌤️</span>
+          <span class="tarjeta__temp" id="tempPais">--°C</span>
+          <div class="tarjeta__clima-detalle">
+            <span id="sensacionPais">Sensación: --°C</span>
+            <span id="humedadPais">Humedad: --%</span>
+            <span id="vientoPais">Viento: -- km/h</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="comparador__diferencia">
+        <span class="comparador__diferencia-icono">⇄</span>
+        <span class="comparador__diferencia-texto" id="textoDiferencia">Selecciona un país</span>
+      </div>
+
+      <article class="tarjeta tarjeta--nicaragua" id="tarjetaNicaragua">
+        <header class="tarjeta__header">
+          <span class="tarjeta__eyebrow">Referencia fija</span>
+          <h2 class="tarjeta__titulo">
+            <span class="tarjeta__bandera">🇳🇮</span>
+            <span>Nicaragua</span>
+          </h2>
+        </header>
+
+        <div class="tarjeta__hora">
+          <span class="tarjeta__hora-icono" id="iconoDiaNocheNicaragua">☀️</span>
+          <span class="tarjeta__hora-valor" id="horaNicaragua">--:--:--</span>
+          <span class="tarjeta__hora-fecha" id="fechaNicaragua">—</span>
+        </div>
+
+        <div class="tarjeta__clima">
+          <span class="tarjeta__clima-icono" id="iconoClimaNicaragua">🌤️</span>
+          <span class="tarjeta__temp" id="tempNicaragua">--°C</span>
+          <div class="tarjeta__clima-detalle">
+            <span id="sensacionNicaragua">Sensación: --°C</span>
+            <span id="humedadNicaragua">Humedad: --%</span>
+            <span id="vientoNicaragua">Viento: -- km/h</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Diagrama de arquitectura (para que se entienda el flujo de microservicios) -->
+    <section class="arquitectura">
+      <h3 class="arquitectura__titulo">¿Cómo funciona por debajo?</h3>
+      <div class="arquitectura__diagrama">
+        <div class="arquitectura__nodo arquitectura__nodo--frontend">Frontend<span>Este navegador</span></div>
+        <div class="arquitectura__flecha">→</div>
+        <div class="arquitectura__nodo arquitectura__nodo--gateway">API Gateway<span>:3000</span></div>
+        <div class="arquitectura__flecha">→</div>
+        <div class="arquitectura__nodo-grupo">
+          <div class="arquitectura__nodo arquitectura__nodo--micro">Microservicio Países<span>:3001</span></div>
+          <div class="arquitectura__nodo arquitectura__nodo--micro">Microservicio Hora<span>:3002</span></div>
+          <div class="arquitectura__nodo arquitectura__nodo--micro">Microservicio Clima<span>:3003</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Proyecto académico · Hora calculada localmente con Intl API · Clima vía Open-Meteo
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

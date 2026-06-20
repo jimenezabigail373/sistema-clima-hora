@@ -1,0 +1,13 @@
+{
+  "name": "servicio-clima",
+  "version": "1.0.0",
+  "description": "Microservicio que consulta la temperatura actual de un país usando la API externa Open-Meteo",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}
